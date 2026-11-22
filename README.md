@@ -6,6 +6,8 @@
 
 [何19品牌使用规范](BRAND-GUIDE.md)汇总字体、用色、署名摆放、平台模板、插画和发布前检查。
 
+[视频风格](BRAND-GUIDE.md#6-视频风格)包含二维卡通图解的画面用法、参考片段和缓存主题分镜示例。
+
 ## 完整素材包
 
 [打开素材目录、下载链接和使用说明](kit/README.md) · [预览横竖屏模板](previews/kit-overview.png) · [预览 PPT 版式](previews/kit-ppt.png)
