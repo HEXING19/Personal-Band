@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>__PAGE_TITLE__</title>
+  <script src="gsap.min.js"></script>
+  <link rel="stylesheet" href="styles/he19-theme.css" />
+  <style>
+    #scene1 { z-index: 1; }
+    #scene2 { z-index: 2; opacity: 0; }
+    .scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    .persistent-brand {
+      position: absolute;
+      top: 36px;
+      right: 64px;
+      z-index: 60;
+    }
+
+    /* ---------- Scene 1: Desk Hook + Bug Spotter ---------- */
+    .w1-left {
+      position: absolute;
+      left: 68px;
+      top: 132px;
+      width: 820px;
+      z-index: 6;
+    }
+    .w1-left .hero-title {
+      font-size: 68px;
+    }
+    .bug-card {
+      margin-top: 34px;
+    }
+    .bug-mock {
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: #F4F6EF;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+    }
+    .bug-mock-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .bug-mock-sub {
+      margin-top: 6px;
+      font-size: 22px;
+      color: var(--muted);
+    }
+    .bug-btn-wrap {
+      position: relative;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: #DEE6D4;
+      border: 2.5px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .bug-ring {
+      position: absolute;
+      inset: -12px -14px;
+      border-radius: 18px;
+      border: 4px dashed #D64531;
+      pointer-events: none;
+    }
+    .bug-detective-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .bug-detective-img {
+      width: 112px;
+      height: auto;
+      flex-shrink: 0;
+    }
+    .bug-note {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: #9F2A1A;
+    }
+
+    .w1-right {
+      position: absolute;
+      right: 52px;
+      top: 152px;
+      width: 920px;
+      height: 800px;
+      z-index: 6;
+    }
+    .w1-desk-img {
+      position: absolute;
+      right: 16px;
+      bottom: 8px;
+      width: 720px;
+      height: auto;
+      z-index: 5;
+    }
+    .w1-bubble {
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 440px;
+      z-index: 7;
+    }
+    .w1-tail {
+      position: absolute;
+      right: 64px;
+      bottom: -25px;
+      width: 28px;
+      height: 28px;
+    }
+
+    /* ---------- Scene 2: Studio Screen Recording + Bottom-Left Comic Presenter ---------- */
+    .w2-steps {
+      position: absolute;
+      top: 38px;
+      left: 500px;
+      right: 240px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      z-index: 25;
+    }
+    .step-pill {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink);
+      background: var(--paper-hi);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--paper-border);
+      opacity: 0.62;
+    }
+    .step-pill--active {
+      background: var(--orange);
+      opacity: 1;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    /* Bottom-left Comic Presenter Card (replaces stiff back-of-head & avoids covering main UI!) */
+    .presenter-card {
+      position: absolute;
+      left: 56px;
+      top: 150px;
+      width: 356px;
+      height: 830px;
+      border-radius: 26px;
+      border: 3px solid var(--ink);
+      background: var(--paper-hi);
+      box-shadow: 0 10px 0 var(--paper-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 15;
+    }
+    .presenter-head {
+      padding: 14px 20px;
+      background: var(--ink);
+      color: #FFFDF7;
+      border-bottom: 3px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .presenter-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    .presenter-bubble-box {
+      position: relative;
+      margin: 22px 20px 8px;
+      height: 126px;
+      border-radius: 18px;
+      border: 2.5px solid var(--ink);
+      background: var(--amber-soft);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .presenter-bubble-copy {
+      position: absolute;
+      inset: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    .presenter-stage {
+      position: relative;
+      flex: 1;
+      margin: 8px 14px 14px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 60%, #FFFDF7 0%, #FAF5E8 100%);
+      border: 2px solid var(--paper-border);
+      overflow: hidden;
+    }
+    .presenter-sprite {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      max-width: 300px;
+      max-height: 510px;
+      width: auto;
+      height: auto;
+      margin-left: -150px;
+      object-fit: contain;
+    }
+    .presenter-sprite--wide {
+      max-width: 280px;
+      margin-left: -140px;
+      bottom: 85px;
+    }
+
+    /* Elevated macOS Recording Frame */
+    .studio-window {
+      position: absolute;
+      right: 56px;
+      top: 150px;
+      width: 1418px;
+      height: 830px;
+      border-radius: 24px;
+      border: 3px solid var(--ink);
+      background: #FFFFFF;
+      box-shadow: 0 12px 0 var(--paper-border);
+      overflow: hidden;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+    }
+    .studio-bar {
+      height: 44px;
+      padding: 0 20px;
+      background: #FAF5E8;
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .studio-lights {
+      display: flex;
+      gap: 9px;
+    }
+    .studio-lights span {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+    .studio-title {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .studio-video-wrap {
+      position: relative;
+      width: 1412px;
+      height: 780px;
+      background: #F3F2EC;
+      overflow: hidden;
+    }
+    .studio-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .w2-sub-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="main-root"
+    data-composition-id="he19-walkthrough"
+    data-start="0"
+    data-width="1920"
+    data-height="1080"
+    data-duration="__TOTAL_DURATION__"
+  >
+    <!-- Scene 1: Desk Hook -->
+    <section id="scene1" class="scene">
+      <div class="bg-paper"></div>
+      <div class="kicker-wrap"><div class="kicker-pill" data-layout-allow-overlap><span class="kicker-dot"></span>__KICKER__</div></div>
+
+      <div class="w1-left">
+        <h1 id="w1-h1" class="hero-title">__TITLE__</h1>
+        <p id="w1-sub" class="hero-sub">__SUBTITLE__</p>
+
+        <div id="w1-bug-card" class="comic-card bug-card">
+          <div class="comic-card-head head-coral"><span>__BUG_BADGE__</span><span>BEFORE</span></div>
+          <div class="comic-card-body">
+            <div class="bug-mock">
+              <div>
+                <div class="bug-mock-title">周末工作坊 · 十一月开放报名</div>
+                <div class="bug-mock-sub">一起动手，完成第一份设计反馈</div>
+              </div>
+              <div class="bug-btn-wrap">
+                __BUG_BUTTON_TEXT__
+                <div id="w1-bug-ring" class="bug-ring" data-layout-ignore></div>
+              </div>
+            </div>
+            <div class="bug-detective-row">
+              <img class="bug-detective-img" src="assets/comic/buddy-detective.png" alt="篮球侦探" data-layout-ignore />
+              <div class="bug-note">__BUG_NOTE__</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w1-right">
+        <img id="w1-desk" class="w1-desk-img" src="assets/comic/he19-desk-coding.png" alt="何19在桌前电脑工作" data-layout-ignore />
+        <div id="w1-bubble" class="comic-bubble w1-bubble">
+          __HOOK_BUBBLE__
+          <svg class="w1-tail" viewBox="0 0 28 28" data-layout-ignore>
+            <polygon points="3,0 18,26 25,0" fill="#FFFDF7" stroke="#14213A" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="5" y1="1" x2="23" y2="1" stroke="#FFFDF7" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="subtitle-wrap" data-layout-allow-caption-zone>
+        <div class="subtitle-text">__HOOK_CAPTION__</div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Branded Studio Screen Recording + Comic Presenter Window -->
+    <section id="scene2" class="scene">
+      <div class="bg-paper"></div>
+      <div class="kicker-wrap"><div class="kicker-pill" data-layout-allow-overlap><span class="kicker-dot"></span>__KICKER__</div></div>
+
+      <div class="w2-steps" id="w2-steps-bar">
+        __STEPS_PILLS_HTML__
+      </div>
+
+      <div id="presenter-card" class="presenter-card">
+        <div class="presenter-head"><span>HE19 // LIVE GUIDE</span><span class="presenter-dot"></span></div>
+        <div class="presenter-bubble-box">
+          __PRESENTER_BUBBLES_HTML__
+        </div>
+        <div class="presenter-stage">
+          __PRESENTER_SPRITES_HTML__
+        </div>
+      </div>
+
+      <div id="studio-window" class="studio-window">
+        <div class="studio-bar">
+          <div class="studio-lights">
+            <span style="background:#D64531;"></span>
+            <span style="background:#FFAE36;"></span>
+            <span style="background:#1E7E4E;"></span>
+          </div>
+          <div class="studio-title">__WINDOW_TITLE__</div>
+          <div class="studio-title">LIVE DEMO</div>
+        </div>
+        <div class="studio-video-wrap">
+          <video
+            id="demo-recording"
+            src="recording.mp4"
+            data-start="__REC_START__"
+            data-duration="__REC_DURATION__"
+            data-track-index="0"
+            muted
+            playsinline
+          ></video>
+        </div>
+      </div>
+
+      <div class="subtitle-wrap" data-layout-allow-caption-zone>
+        __STEP_SUBTITLES_HTML__
+      </div>
+    </section>
+
+    <!-- Persistent Brand Chip -->
+    <div class="persistent-brand" data-layout-ignore>
+      <div class="brand-chip">
+        <img src="assets/comic/avatar-comic.png" alt="何19" />
+        <span>何19</span>
+      </div>
+    </div>
+
+    __OPTIONAL_REC_AUDIO__
+    __SFX_AUDIO_HTML__
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Scene 1 Entrance
+    tl.fromTo("#w1-h1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.12)
+      .fromTo("#w1-sub", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.24)
+      .fromTo("#w1-bug-card", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.3)" }, 0.42)
+      .fromTo("#w1-bug-ring", { scale: 0.85, opacity: 0.4 }, { scale: 1.07, opacity: 1, duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.9)
+      .fromTo("#w1-desk", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.32)
+      .fromTo("#w1-bubble", { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.5)" }, 0.65);
+
+    // Transition 1 -> 2
+    const T = __TRANSITION_T__;
+    tl.set("#scene2", { opacity: 1 }, T)
+      .to("#scene1", { x: -1920, duration: 0.46, ease: "power3.inOut" }, T)
+      .fromTo("#scene2", { x: 1920 }, { x: 0, duration: 0.46, ease: "power3.inOut" }, T)
+      .set("#scene1", { opacity: 0, visibility: "hidden" }, T + 0.48);
+
+    // Scene 2 Entrance
+    tl.fromTo("#presenter-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.2)" }, T + 0.25)
+      .fromTo("#studio-window", { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.44, ease: "power3.out" }, T + 0.2);
+
+    // Step transitions synced to recording timestamps
+    __STEP_TWEENS_JS__
+
+    window.__timelines["he19-walkthrough"] = tl;
+  </script>
+</body>
+</html>

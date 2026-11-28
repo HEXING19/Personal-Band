@@ -1,90 +1,45 @@
-# 何19品牌资产使用规范
+# 何19个人品牌与视频视觉规范（V2 叙事漫画体系）
 
-适用于演示、视频、图文、个人主页和线下活动。以「何19」作为作者署名，圆形头像可独立使用，也可与文字并排。版面首先让观众看到当期标题和内容，署名放在有空间的边角。
+核心视觉定位：**「统一暖色调叙事漫画世界」**——人物、**#FFAE36 篮球玩偶**、圆角图解卡片、立体弯曲箭头与录屏视窗共享同一套赛璐璐描边与色板，让何19自然走进讲解画面中。
 
-[打开素材包](kit/README.md) · [查看色板与字体样例](output/he19-brand-assets.png) · [查看平台模板预览](previews/kit-overview.png)
+- **AI 复刻工作流 Skill**：[.agents/skills/he19-comic-video/SKILL.md](.agents/skills/he19-comic-video/SKILL.md)（含精确 [Design Tokens 参考表](.agents/skills/he19-comic-video/references/design-tokens.md) 与 [分镜及 QA 清单](.agents/skills/he19-comic-video/references/scenes-and-qa.md)）
+- **物料目录**：[kit/README.md](kit/README.md) · **视觉总览图**：[output/he19-brand-assets.png](output/he19-brand-assets.png) · **CSS 样式源码**：[source/video/styles/he19-theme.css](source/video/styles/he19-theme.css)
 
-## 1. 字体、用色和署名
+---
 
-| 元素 | 使用方式 |
+## 1. 色彩与字体速查
+
+| 元素 | 规范 |
 | --- | --- |
-| 品牌署名 | 文字固定为「何19」。可编辑署名用 Noto Sans CJK SC 粗体。使用现成署名 PNG 时，锁定宽高比并整张缩放。 |
-| 主头像 | 社媒上传用 [1024 × 1024 方形头像](kit/identity/avatar-square.png)。PPT、封面及只容得下一个圆的位置用 [透明圆形头像](kit/identity/avatar-transparent.png)。 |
-| 浅底与深底 | 浅底用 [深蓝字署名](kit/identity/signature-light.png)，深蓝为 `#14213A`。深底用 [浅色字署名](kit/identity/signature-dark.png)。按署名所在的局部底色选择。 |
-| 品牌样板用色 | 暖橙 `#FFAE36` 延续头像色调，可用于品牌资产页。蜜桃粉 `#F8DDD8` 可用于个人资料背景或品牌资产展示。 |
-| 中文标题与正文 | 品牌样板标题用 Noto Sans CJK SC 粗体，中文正文用常规字重。各期内容的标题、图表、代码和字幕可沿用当期设计。 |
-| 数字与代码 | 正文和日期沿用 Noto Sans CJK SC。表格、计时器等可用等宽数字，有小数时按小数点对齐。可编辑 PPT 模板的代码页用 Noto Sans Mono。 |
+| **暖米纸感底（主画布）** | `#FAF5E8` 基底配 `#FFFDF7` 中心高光、`#EFE3CA` 边缘暗角及微弱圆点纸纹，卡面硬投影 `#DFD1B5`。 |
+| **深海炭蓝底（对比/代码页）** | `#121824` 基底，局部叠 `rgba(255,174,54,0.16)` 暖橙背光；卡片 `#1B2436`，边框 `#2D3B55`。 |
+| **墨线与正文** | 主标题、卡面描边与深蓝字统一 `#14213A`（浅底副文本 `#5D534A`）；漫画人物与玩偶外描边 `#231B17`；深底正文 `#FFFDF7`（副文本 `#C2CBD8`）。 |
+| **品牌主色与角色服装** | 暖橙主强调 `#FFAE36`（深橙高光 `#E87D20`）、暖灰带帽卫衣/银 Mac `#B4B9C2`。 |
+| **图解语义辅助色** | 钴蓝 `#2563EB`（节点/步骤 `01`）、珊瑚红 `#D64531`（警示/MISS）、翡翠绿 `#1E7E4E`（命中/正确方案）。 |
+| **视频字体（确定性本地内嵌）** | 中文 `He19Comic`（`Yuanti SC` 精简子集，400 用 [he19-body.ttf](source/video/fonts/he19-body.ttf)，700 用 [he19-display.ttf](source/video/fonts/he19-display.ttf)）；英文标签、Kicker 与代码用 `JetBrains Mono`。 |
 
-## 2. 按场景取用模板
+---
 
-| 场景 | 从哪里开始 | 直接照做 |
-| --- | --- | --- |
-| **16:9 PPT** | [8 页可编辑 PPTX](kit/presentation/he19-template.pptx) · [版式预览](previews/kit-ppt.png) | 按需复制封面、章节、正文、图表、图片、引用、代码或结束页。只在封面与结束页右下角各署名一次，正文按需留页码。压到来源、页码或备注时，挪到同页空角或省略。可编辑模板中的头像直径为 0.32 英寸，署名为 11 磅。手动插署名 PNG 时，可从约 0.7 英寸宽、距右和底各约 0.4–0.6 英寸起试。 |
-| **B 站横屏** | [封面／开场／片尾 PPTX](kit/bilibili/horizontal.pptx) · [横屏角标](kit/README.md#%E5%89%AA%E8%BE%91%E5%8F%A0%E5%8A%A0%E5%92%8C%E5%AD%97%E5%B9%95) | 1920 × 1080 起稿。动态角标默认在开场右上，图宽约 120 px，距右约 65 px、距上约 48 px。1280 × 720 自行摆放时可按比例用约 80 px 宽。 |
-| **小红书竖屏视频** | [封面／开场／片尾 PPTX](kit/xiaohongshu/vertical-video.pptx) · [竖屏角标](kit/README.md#%E5%89%AA%E8%BE%91%E5%8F%A0%E5%8A%A0%E5%92%8C%E5%AD%97%E5%B9%95) | 1080 × 1920 起稿。动态角标默认在开场左上侧，图宽约 120 px，距左约 74 px、距上约 266 px。预览发布界面，避开平台按钮和底部字幕区。 |
-| **小红书图文** | [帖子封面／观点卡 PPTX](kit/xiaohongshu/post-cover.pptx) | 1080 × 1440 起稿。替换示例标题与图片，标题和主体留在预览裁切后仍能看见的区域，署名放空角。 |
-| **个人主页** | [方形简介图 PPTX](kit/social/profile-card.pptx) · [主页横幅 PPTX](kit/social/profile-banner.pptx) · [简介和发布文案](kit/copy/PROFILE-COPY.md) | 简介图 1080 × 1080，横幅 1920 × 600。横幅的人像及署名居中，上传后检查两侧裁切。文案按当期主题替换方括号。 |
-| **讲者介绍与线下物料** | [线下模板与导出件](kit/README.md#%E7%A4%BE%E5%AA%92%E6%96%87%E5%AD%97%E4%B8%8E%E7%BA%BF%E4%B8%8B) | 讲者页 16:9，双面名片 90 × 54 mm，胸牌 90 × 60 mm，贴纸为 50 mm 方形画布。先填真实信息，再用 PDF 或对应导出件。出血、色彩模式和刀线按印厂要求补齐。 |
+## 2. 字号与圆角硬投影基准（1920 × 1080）
 
-复制 PPTX 再替换示例内容与来源，图表可直接编辑示例数据。封面导出当前页，核对 PNG 像素，按原比例缩放。表中尺寸是仓库模板的工作画幅，发布时以平台预览为准。
+- **字号**：开场大标题 `74px`（次级 `62–68px`，行高 `1.16`）、底部字幕 `36px`、卡内大标题/节点 `30–32px`、副标题 `29px`、对话气泡/卡片顶栏/按钮 `27–28px`、正文说明 `22–26px`、角标 Kicker `18px`（标 `data-layout-ignore`）。
+- **圆角与边框**：主漫画卡 / 录屏视窗 `24px`（反应大窗/深色大面板 `26px`），统一 `3px solid #14213A` + 硬偏移阴影 `0 9px–12px 0 #DFD1B5`；气泡/图标框/总结条 `22px`；内部小卡 `18–20px`；字幕胶囊 `14px`（配 `2.5px solid #FFAE36` 描边）；高亮标签与按钮 `12px`；步骤/Kicker/头像胶囊 `999px`。
 
-**视频叠加。** 先设主视频画幅，再选同画幅和底色的全画幅透明 MOV 或 PNG，原尺寸居中对齐开场。MOV 自带淡入淡出，时长为 3 秒。封面与片尾画板可按需使用。遇到黑底或软件无法识别透明通道时，改用对应 PNG 并手动加淡入淡出。若角标挡住内容，使用小尺寸署名 PNG 手动移到空角，或省略当次署名。字幕可导入 [SRT 示例](kit/video/subtitle-example.srt) 替换文字和时间，也可用 [横屏 ASS](kit/video/subtitle-horizontal.ass) 或 [竖屏 ASS](kit/video/subtitle-vertical.ass) 保留白字深描边的样式。
+---
 
-## 3. 何19全身插画
+## 3. 角色与篮球玩偶资产（[kit/identity/comic/](kit/identity/comic/)）
 
-| 资产 | 版本与尺寸 | 适合使用的地方 |
-| --- | --- | --- |
-| [基础全身像](kit/identity/full-body-transparent.png) | 1024 × 1536 透明 PNG。深蓝上衣、深色长裤，已调整头部比例。 | 讲者介绍、个人主页、封面侧边有独立人物区的版式。 |
-| [连帽卫衣](kit/identity/full-body-hoodie.png) | 704 × 1056 透明 PNG，自然露齿笑。 | 轻松的个人分享、运动休闲主题。 |
-| [运动外套与斜挎包](kit/identity/full-body-crossbody.png) | 704 × 1056 透明 PNG，微微偏头、轻挑眉。 | 轻松的个人分享、运动休闲主题。 |
+统一 4.5–5 头身暖色调赛璐璐画风：碎刘海、银框方圆眼镜、左眼下小痣、白色 AirPods、微须微笑、**`#B4B9C2` 暖灰带帽卫衣配深海墨蓝「何19」胸标**，搭配 **#FFAE36 缝线篮球玩偶**：
 
-把全身像放在标题一侧，鞋底与画面边缘留出空间。三款全身像沿用试排头像的人物特征，服装和站姿属于插画设计。选图依据可查 [头部比例调整](https://github.com/HEXING19/Personal-Band/commit/0a90da8a35e850e4867800c5b4aec0af4181de37)、[两款休闲造型](https://github.com/HEXING19/Personal-Band/commit/b114c6c24720936ad8ba5d81b4c31538f40953a6) 和 [表情调整](https://github.com/HEXING19/Personal-Band/commit/09032930fa58e4985e28027cd87fbb5cf23eec4c)。
+- **常驻与开场**：[avatar-comic.png](kit/identity/comic/avatar-comic.png) · [he19-full-buddy.png](kit/identity/comic/he19-full-buddy.png) · [he19-bust.png](kit/identity/comic/he19-bust.png)
+- **分镜融合动作**：[he19-think.png](kit/identity/comic/he19-think.png)（提问） · [he19-behind-cards.png](kit/identity/comic/he19-behind-cards.png)（立于卡片背后讲解） · [he19-point-right.png](kit/identity/comic/he19-point-right.png)（指点时间轴/画面） · [he19-desk-coding.png](kit/identity/comic/he19-desk-coding.png)（桌前操作银色苹果 MacBook） · [he19-thumbs-up.png](kit/identity/comic/he19-thumbs-up.png)（点赞收尾）
+- **玩偶伙伴状态**：[buddy-run-packet.png](kit/identity/comic/buddy-run-packet.png) · [buddy-detective.png](kit/identity/comic/buddy-detective.png) · [buddy-wave.png](kit/identity/comic/buddy-wave.png)
 
-## 4. 素材维护
+---
 
-| 位置 | 用途 |
-| --- | --- |
-| [README.md](README.md) | 仓库导航，提供规范、素材包和示例入口。 |
-| [`kit/`](kit/README.md) | 日常取材入口。可编辑模板与同用途导出件放在一起。 |
-| [`output/`](output/) 与 [`previews/`](previews/) | 品牌总览、缓存主题示例和预览图。缓存示例用于参考具体成品，其中 PPT 使用 0.27 英寸头像、10 磅署名和 Consolas 代码字体，视频演示横屏右上角。 |
-| [`source/`](source/) 与 [`drafts/`](drafts/) | 生成脚本、样片源文件、字体许可和过程稿。 |
+## 4. 两类视频模版（HyperFrames）
 
-圆形头像与两套署名目前在 `kit/identity/` 和 `output/` 各有一份相同的文件，缓存视频还引用 `source/video/avatar.png`。日常制作从 `kit/identity/` 取材。调整目录前先迁移生成脚本和样片的引用。
+1. **概念图解类**（[source/video/](source/video/) → [he19-cache.mp4](output/he19-cache.mp4)）：`index.html` 挂载 `compositions/s1..s4.html` 四个独立子场景 + 同步音效；所有子场景模板包裹于 `<template>` 内并标注 `<div id="root">`。
+2. **工具实操录屏类**（[kit/video/walkthrough/](kit/video/walkthrough/README.md) → [he19-snapgo.mp4](output/he19-snapgo.mp4)）：通过 `render.py` 读取 `JSON` 脚本与原生录屏，自动拼装「Scene 1 桌前银 Mac 开场 + Scene 2 左下角实时反应窗与圆角桌面视窗」并执行 `hyperframes check`。
 
-当前头像为试排版。更换时同步更新圆形头像、两套署名和相关导出件，并确认全身像是否沿用。署名摆放以本页和现有模板的尺寸为起点，结合成片预览调整。仓库目前未规定统一头身比、署名最小尺寸或跨平台安全区。
-
-更新时先改源文件，再刷新导出件、预览和使用说明。重新生成素材包时，先跑 [模板生成脚本](source/make_brand_kit.py)，再跑 [角标生成脚本](source/make_video_overlays.py)。新增插画或换头像时，在提交中写清用途、尺寸以及需同步更新的资产。相关记录见 [模板扩展](https://github.com/HEXING19/Personal-Band/commit/5752bb982a18c291691b6aa45296be335668be5b) 和 [字体样例扩展](https://github.com/HEXING19/Personal-Band/commit/b42c93cf3dda49b950c72d293efa858bf2d65e1e)。
-
-## 5. 发布前检查
-
-按手机或投影的实际尺寸看一遍，确认标题先被看到、署名清晰、占位内容全部替换、人物与标题未被裁切。PPT 翻到正文检查署名出现次数，视频播过开场检查淡出及角标是否挡住字幕或界面。
-
-## 6. 视频风格
-
-### 二维卡通场景与动态图解
-
-适合解释技术原理、产品选择，以及一个商业决定背后的原因。脚本从当事人遇到的问题写起。观众想知道他为什么这么选，再带他们看决定取舍的技术细节，最后回到开场的问题。
-
-**人物交代处境。** 开场给人物一个具体动作，比如工程师在机房里查看告警。背景用机柜、屏幕或工位交代地点，人物的轮廓、表情和手势尽量简洁。何19需要以讲述者身份出镜时，可从[基础全身像](kit/identity/full-body-transparent.png)起稿。介绍完问题，镜头就可以交给屏幕上的内容。
-
-**图解负责讲原理。** 从场景里选一个物件放大，让它带出下一镜。浅底上保留少量方格、图标和路径，旁白讲到哪个动作，画面就呈现哪一步。对比两种方案时保留同一套构图，只改发生差异的部分。对象的颜色前后一致，暖橙可用来标出当前正在移动的请求或被选中的部件。
-
-**用动作解释术语。** 参考片讲 GPU 时，把同一个人物放到多张桌前同时工作，让观众先看见“同时处理”，再理解“并行计算”。讲数据搬运时，画面换成蚂蚁与池塘。选比喻时先写清哪一步动作对应哪一步原理，讲完再切回真实对象。[GPU 段落 · 00:55](https://www.youtube.com/watch?v=yB9SC4HbH5o&t=55s) · [蚂蚁与池塘 · 02:12](https://www.youtube.com/watch?v=yB9SC4HbH5o&t=132s)
-
-**分镜示例**　沿用仓库的“缓存是怎么工作的？”选题，可以这样安排：
-
-| 镜头 | 画面与动作 | 旁白示意 |
-| --- | --- | --- |
-| 提问 | 同一个人前后两次打开同一张商品图。第一次等了一会儿，第二次很快就看到了图。 | “同一张图，为什么第二次打开更快？” |
-| 第一次请求 | 推近屏幕，画出浏览器、缓存和源站。橙色请求点经过空缓存抵达源站。图片返回时，在缓存里留下一份。 | “第一次要去源站取图。取回来时，浏览器把它存了一份。” |
-| 第二次请求 | 保持构图，请求点走到缓存就折返。停一拍，让观众看清这次省去了哪段路。 | “再打开时，这份缓存还有效，浏览器直接用它就行。” |
-
-横屏可以让人物与图解并排，竖屏可让人物先提问，再把图解放大到整屏。开场角标和字幕沿用第 2 节对应画幅的模板。
-
-### 何19参与工具实操
-
-先从脚本里找出「何19为什么要动手」。例如反馈按钮文案被截断，何19先看向屏幕上的按钮，手腕轻压时镜头推向显示器，由真实光标接着框选。画箭头和粘贴时，把整幅画面留给界面，最后在反馈框里停一下，让观众看清那张有箭头的截图。
-
-下次给 Codex 一份脚本和录屏，它可以按「发现问题」「准备框选」「点击」「验证结果」在[动作索引](kit/video/desk-action/actions.json)挑选动作，调整头和前臂的时机，再通过[合成入口](kit/video/desk-action/README.md)输出 MP4。首套是面朝右侧屏幕的桌前动作。采访、双手持物等镜头需要另外的造型。
-
-[看 SnapGo 样片](output/he19-snapgo.mp4) · [核对原始录屏](source/video/snapgo/recording.mp4) · [三条参考片的具体镜头与时间点](source/video/reference-notes.md)
+每次修改导出前统一运行 `npx --yes hyperframes@0.9.104 check <dir> --no-cache` 确认 0 错误。

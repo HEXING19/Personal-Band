@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /></head>
+<body>
+  <template>
+    <link rel="stylesheet" href="styles/he19-theme.css" />
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .s1-left { position: absolute; left: 72px; top: 132px; width: 780px; height: 820px; z-index: 5; }
+      .s1-char-stage { position: relative; margin-top: 22px; height: 590px; }
+      .s1-he19 { position: absolute; left: 10px; bottom: 0; width: 390px; height: auto; z-index: 5; }
+      .s1-bubble { position: absolute; left: 342px; top: 44px; width: 410px; z-index: 6; }
+      .s1-tail { position: absolute; left: -26px; top: 56px; width: 28px; height: 28px; }
+      .s1-spark { position: absolute; left: 326px; top: 245px; width: 108px; height: 108px; z-index: 4; }
+      .s1-right { position: absolute; right: 72px; top: 148px; width: 930px; display: flex; flex-direction: column; gap: 30px; z-index: 6; }
+      .compare-row { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center; }
+      .product-thumb { width: 190px; height: 190px; border-radius: 18px; border: 2.5px solid var(--ink); background: #FAF5E8; display: grid; place-items: center; overflow: hidden; }
+      .product-thumb--slow { background: #F4ECE0; }
+      .progress-track { height: 22px; width: 100%; border-radius: 999px; border: 2.5px solid var(--ink); background: #EFE3CA; overflow: hidden; margin: 14px 0 12px; }
+      .progress-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #EE6349 0%, #FFAE36 100%); transform-origin: left center; }
+      .metric-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 2.5px solid var(--ink); font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
+      .metric-pill--slow { background: var(--coral-soft); color: #9F2A1A; }
+      .metric-pill--fast { background: var(--amber-soft); color: var(--ink); }
+      .card-lead { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--ink); }
+      .card-desc { margin: 12px 0 0; font-size: 24px; line-height: 1.45; color: var(--muted); }
+    </style>
+
+    <div id="root" data-composition-id="s1-hook" data-width="1920" data-height="1080">
+      <div id="s1-stage" class="stage">
+        <div class="bg-paper"></div>
+        <div class="kicker-wrap"><div class="kicker-pill"><span class="kicker-dot"></span>CONCEPT // 01 · 性能直觉</div></div>
+
+        <div class="s1-left">
+          <h1 class="hero-title" id="s1-h1">缓存是怎么工作的？</h1>
+          <p class="hero-sub" id="s1-sub">同一个商品详情页，前后两次打开发生了什么？</p>
+          <div class="s1-char-stage">
+            <img id="s1-he19" class="s1-he19" src="assets/comic/he19-think.png" alt="何19思考提问" data-layout-ignore />
+            <svg id="s1-spark" class="s1-spark" viewBox="0 0 120 120" data-layout-ignore>
+              <path d="M58 18 L66 44 L92 52 L66 60 L58 86 L50 60 L24 52 L50 44 Z" fill="#FFAE36" stroke="#14213A" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="96" cy="24" r="9" fill="#D64531" stroke="#14213A" stroke-width="3"/>
+            </svg>
+            <div id="s1-bubble" class="comic-bubble s1-bubble">
+              同一张商品图，为什么<span style="color:#D64531;">第二次</span>打开能快几十倍？
+              <svg class="s1-tail" viewBox="0 0 28 28" data-layout-ignore>
+                <polygon points="28,3 2,14 28,25" fill="#FFFDF7" stroke="#14213A" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="27" y1="5" x2="27" y2="23" stroke="#FFFDF7" stroke-width="4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-right">
+          <div id="s1-card-first" class="comic-card">
+            <div class="comic-card-head head-coral"><span>第 1 次打开商品页</span><span>MISS · 远路取图</span></div>
+            <div class="comic-card-body compare-row">
+              <div class="product-thumb product-thumb--slow" data-layout-ignore>
+                <svg width="130" height="130" viewBox="0 0 130 130">
+                  <rect x="18" y="20" width="94" height="90" rx="14" fill="#EFE3CA" stroke="#14213A" stroke-width="3"/>
+                  <path d="M34 86 L54 62 L70 78 L84 56 L100 86 Z" fill="#DFD1B5" stroke="#14213A" stroke-width="2.5" stroke-linejoin="round"/>
+                  <circle cx="48" cy="44" r="9" fill="#FFAE36" stroke="#14213A" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <p class="card-lead">本地还没存图，只能一路跑到源站拿</p>
+                <div class="progress-track"><div id="s1-progress" class="progress-fill"></div></div>
+                <span class="metric-pill metric-pill--slow">⏱ 820 ms · 等待加载中…</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="s1-card-second" class="comic-card">
+            <div class="comic-card-head head-emerald"><span>第 2 次再次打开</span><span>HIT · 就近直出</span></div>
+            <div class="comic-card-body compare-row">
+              <div class="product-thumb" data-layout-ignore>
+                <svg width="130" height="130" viewBox="0 0 130 130">
+                  <rect x="14" y="14" width="102" height="102" rx="16" fill="#FFF4DC" stroke="#14213A" stroke-width="3"/>
+                  <path d="M40 42 L54 32 H76 L90 42 L102 64 L88 70 L84 56 V96 H46 V56 L42 70 L28 64 Z" fill="#14213A" stroke="#14213A" stroke-width="2.5" stroke-linejoin="round"/>
+                  <text x="65" y="72" text-anchor="middle" fill="#FFAE36" font-size="18" font-weight="700" font-family="He19Comic">何19</text>
+                </svg>
+              </div>
+              <div>
+                <p class="card-lead">缓存里已经有现成副本，浏览器直接显示</p>
+                <p class="card-desc">不用重新穿透网络查询源站数据库</p>
+                <div style="margin-top:14px;"><span id="s1-fast-pill" class="metric-pill metric-pill--fast">⚡ 18 ms · 快了 45 倍</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtitle-wrap" data-layout-allow-caption-zone>
+          <div class="subtitle-text">同一张商品详情图，为什么第二次打开几乎不用等？</div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s1-h1", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.12)
+          .fromTo("#s1-sub", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.25)
+          .fromTo("#s1-he19", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.3)" }, 0.2)
+          .fromTo("#s1-bubble", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.45)
+          .fromTo("#s1-spark", { scale: 0.4, rotation: -25, opacity: 0 }, { scale: 1, rotation: 8, opacity: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.58)
+          .fromTo("#s1-card-first", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.5)
+          .fromTo("#s1-progress", { scaleX: 0.12 }, { scaleX: 1, duration: 1.35, ease: "power1.inOut" }, 0.9)
+          .fromTo("#s1-card-second", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, ease: "back.out(1.35)" }, 1.85)
+          .fromTo("#s1-fast-pill", { scale: 0.88 }, { scale: 1.05, duration: 0.45, repeat: 3, yoyo: true, ease: "sine.inOut" }, 2.35)
+          .to("#s1-spark", { rotation: -6, scale: 1.08, duration: 1.1, repeat: 2, yoyo: true, ease: "sine.inOut" }, 1.1)
+          // Outgoing slide handoff at t=5.2 -> 5.68
+          .fromTo("#s1-stage", { x: 0 }, { x: -1920, duration: 0.48, ease: "power3.inOut" }, 5.2);
+        window.__timelines["s1-hook"] = tl;
+      </script>
+    </div>
+  </template>
+</body>
+</html>

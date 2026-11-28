@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /></head>
+<body>
+  <template>
+    <link rel="stylesheet" href="styles/he19-theme.css" />
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .s4-left { position: absolute; left: 72px; top: 136px; width: 1020px; z-index: 6; }
+      .s4-list { margin-top: 30px; display: flex; flex-direction: column; gap: 22px; }
+      .recap-item { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 24px; padding: 22px 28px; border-radius: 22px; border: 3px solid var(--ink); background: var(--paper-hi); box-shadow: 0 7px 0 var(--paper-border); }
+      .recap-num { width: 72px; height: 72px; border-radius: 18px; border: 3px solid var(--ink); display: grid; place-items: center; font-family: var(--font-mono); font-size: 30px; font-weight: 700; }
+      .num-cobalt { background: var(--cobalt); color: #FFFDF7; }
+      .num-orange { background: var(--orange); color: var(--ink); }
+      .num-emerald { background: var(--emerald); color: #FFFDF7; }
+      .recap-heading { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); }
+      .recap-desc { margin-top: 4px; font-size: 24px; color: var(--muted); }
+      .s4-signoff { margin-top: 28px; display: inline-flex; align-items: center; gap: 16px; padding: 14px 26px; border-radius: 999px; border: 3px solid var(--ink); background: var(--amber-soft); box-shadow: 0 5px 0 var(--paper-border); }
+      .s4-signoff-badge { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); border: 2.5px solid var(--ink); display: grid; place-items: center; font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--ink); }
+      .s4-signoff span { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--ink); }
+      .s4-right { position: absolute; right: 56px; top: 148px; width: 730px; height: 790px; z-index: 6; }
+      .s4-he19 { position: absolute; left: 48px; bottom: 12px; width: 345px; height: auto; z-index: 5; }
+      .s4-buddy { position: absolute; right: 32px; bottom: 40px; width: 280px; height: auto; z-index: 6; }
+      .s4-bubble { position: absolute; right: 44px; top: 44px; width: 376px; z-index: 7; }
+      .s4-tail { position: absolute; left: 52px; bottom: -25px; width: 28px; height: 28px; }
+    </style>
+
+    <div id="root" data-composition-id="s4-recap" data-width="1920" data-height="1080">
+      <div id="s4-stage" class="stage">
+        <div class="bg-paper"></div>
+        <div class="kicker-wrap"><div class="kicker-pill"><span class="kicker-dot"></span>SUMMARY // 04 · 记忆卡片</div></div>
+
+        <div class="s4-left">
+          <h2 class="hero-title" id="s4-title">记住这 <span class="highlight-orange">3 步</span>，缓存全通了</h2>
+          <div class="s4-list">
+            <div id="recap-1" class="recap-item">
+              <div class="recap-num num-cobalt">01</div>
+              <div>
+                <div class="recap-heading">先查缓存，命中就近直接返</div>
+                <div class="recap-desc">越靠前的存储越快，把省路程当成默认习惯</div>
+              </div>
+            </div>
+            <div id="recap-2" class="recap-item">
+              <div class="recap-num num-orange">02</div>
+              <div>
+                <div class="recap-heading">未命中才回源，回来顺手写一份</div>
+                <div class="recap-desc">第一次慢没关系，关键是替后面的请求先铺好路</div>
+              </div>
+            </div>
+            <div id="recap-3" class="recap-item">
+              <div class="recap-num num-emerald">03</div>
+              <div>
+                <div class="recap-heading">源数据变更时，删旧缓存 + 设 TTL</div>
+                <div class="recap-desc">速度之外别忘了新鲜度，避免一直读到过期副本</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="s4-signoff" class="s4-signoff">
+            <div class="s4-signoff-badge">19</div>
+            <span>我是何19 · 用图解把复杂问题讲清楚</span>
+          </div>
+        </div>
+
+        <div class="s4-right">
+          <img id="s4-he19" class="s4-he19" src="assets/comic/he19-thumbs-up.png" alt="何19点赞收尾" data-layout-ignore />
+          <img id="s4-buddy" class="s4-buddy" src="assets/comic/buddy-wave.png" alt="篮球玩偶招手再见" data-layout-ignore />
+          <div id="s4-bubble" class="comic-bubble s4-bubble">
+            讲明白了！觉得有帮助点个赞，下期见！
+            <svg class="s4-tail" viewBox="0 0 28 28" data-layout-ignore>
+              <polygon points="3,0 12,26 25,0" fill="#FFFDF7" stroke="#14213A" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="5" y1="1" x2="23" y2="1" stroke="#FFFDF7" stroke-width="4"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subtitle-wrap" data-layout-allow-caption-zone>
+          <div class="subtitle-text">先查、回写、清旧值。我是何19，我们下期见！</div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s4-stage", { y: 1080 }, { y: 0, duration: 0.48, ease: "power3.inOut" }, 0.0)
+          .fromTo("#s4-title", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.25)
+          .fromTo("#recap-1", { x: -45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.42)
+          .fromTo("#recap-2", { x: -45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.64)
+          .fromTo("#recap-3", { x: -45, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.86)
+          .fromTo("#s4-signoff", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.4)" }, 1.1)
+          .fromTo("#s4-he19", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: "back.out(1.3)" }, 0.38)
+          .fromTo("#s4-buddy", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.7)" }, 0.62)
+          .fromTo("#s4-bubble", { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.9)
+          .to("#s4-buddy", { rotation: 6, y: -10, duration: 0.55, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1.25);
+        window.__timelines["s4-recap"] = tl;
+      </script>
+    </div>
+  </template>
+</body>
+</html>

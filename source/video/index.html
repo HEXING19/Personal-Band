@@ -1,59 +1,102 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>何19 · 缓存是怎么工作的？</title>
-<script src="gsap.min.js"></script>
-<style>
-@font-face{font-family:"Noto Sans CJK SC";src:url("he19-ui.otf") format("opentype")}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans CJK SC",sans-serif}
-#he19{position:relative;width:1280px;height:720px;overflow:hidden;background:#171b24;color:#f6f7f9}
-.clip{position:absolute;inset:0}
-.scene-content{display:flex;flex-direction:column;width:100%;height:100%;padding:78px 94px 72px;gap:23px}
-h1,h2,p{margin:0}
-h1{font-size:86px;line-height:1.16;max-width:880px;letter-spacing:-3px}
-h2{font-size:61px;line-height:1.2;letter-spacing:-2px}
-.kicker{font-size:23px;font-weight:700;color:#c0c7d3}
-.byline{position:absolute;top:32px;right:43px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#e2e6ed}
-.byline img{width:32px;height:32px}
-.step{font-size:25px;color:#dce5f4}
-.rows{display:flex;flex-direction:column;gap:18px;margin-top:18px}
-.row{display:grid;grid-template-columns:270px 65px auto;align-items:center;font-size:35px;font-weight:700}
-.tag{padding:15px 22px;border-radius:12px;background:#282f3c}
-.arrow{text-align:center;color:#c0c7d3}
-.caption{margin-top:auto;font-size:27px;color:#eff2fb}
-.note{border-left:3px solid #657185;padding:4px 24px;margin-top:29px}
-.note strong{display:block;font-size:39px;margin-bottom:16px}
-.note p{font-size:29px}
-</style></head>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>何19 · 缓存是怎么工作的？</title>
+  <script src="gsap.min.js"></script>
+  <link rel="stylesheet" href="styles/he19-theme.css" />
+  <style>
+    .persistent-brand {
+      position: absolute;
+      top: 40px;
+      right: 64px;
+      z-index: 60;
+    }
+  </style>
+</head>
 <body>
-<main id="he19" data-composition-id="he19" data-start="0" data-duration="19" data-width="1280" data-height="720">
-<section class="clip" id="intro" data-start="0" data-duration="4" data-track-index="1"><div class="scene-content">
-<h1>缓存是怎么工作的？</h1>
-<div class="byline"><img src="avatar.png" alt=""><span>何19</span></div>
-<p class="caption">从一次商品详情请求开始。</p></div></section>
-<section class="clip" id="flow" data-start="3.7" data-duration="8" data-track-index="2"><div class="scene-content">
-<p class="kicker">请求流程</p><h2>先查缓存</h2><p class="step">请求打开商品详情页</p>
-<div class="rows"><div class="row hit"><div class="tag">缓存命中</div><span class="arrow">→</span><span>直接返回商品详情</span></div>
-<div class="row miss"><div class="tag">缓存未命中</div><span class="arrow">→</span><span>查数据库，再写入缓存</span></div></div>
-<p class="caption">下次请求同一件商品，就可能直接从缓存读取。</p></div></section>
-<section class="clip" id="tip" data-start="11.4" data-duration="7.6" data-track-index="3"><div class="scene-content">
-<p class="kicker">常见误区</p><h2>命中就一定最新吗？</h2>
-<div class="note"><strong>商品价格更新后，旧价格可能仍在缓存里。</strong><p>更新后可以删除对应缓存，并设置合理的过期时间。</p></div>
-<p class="caption">命中只表示缓存里有数据。</p></div></section>
-</main>
-<script>
-window.__timelines = {};
-const tl = gsap.timeline({paused:true});
-tl.from("#intro h1",{y:28,opacity:0,duration:.55},.05)
-  .from("#intro .byline",{opacity:0,duration:.35},.35)
-  .to("#intro .byline",{opacity:0,duration:.35},2.85)
-  .to("#intro",{opacity:0,duration:.30},3.7)
-  .from("#flow",{opacity:0,duration:.30},3.7)
-  .from("#flow .hit",{x:-22,opacity:0,duration:.45},4.55)
-  .from("#flow .miss",{x:-22,opacity:0,duration:.45},7.1)
-  .to("#flow",{opacity:0,duration:.30},11.4)
-  .from("#tip",{opacity:0,duration:.30},11.4)
-  .from("#tip .note",{y:20,opacity:0,duration:.45},12.05);
-window.__timelines.he19 = tl;
-</script>
-</body></html>
+  <div
+    id="main-root"
+    data-composition-id="he19-cache"
+    data-start="0"
+    data-width="1920"
+    data-height="1080"
+    data-duration="24"
+  >
+    <!-- Scene sub-compositions with synchronized transition overlaps on separate tracks -->
+    <div
+      id="s1-hook"
+      data-composition-id="s1-hook"
+      data-composition-src="compositions/s1-hook.html"
+      data-start="0"
+      data-duration="5.68"
+      data-track-index="1"
+      data-width="1920"
+      data-height="1080"
+    ></div>
+
+    <div
+      id="s2-architecture"
+      data-composition-id="s2-architecture"
+      data-composition-src="compositions/s2-architecture.html"
+      data-start="5.2"
+      data-duration="10.02"
+      data-track-index="2"
+      data-width="1920"
+      data-height="1080"
+    ></div>
+
+    <div
+      id="s3-myth"
+      data-composition-id="s3-myth"
+      data-composition-src="compositions/s3-myth.html"
+      data-start="14.8"
+      data-duration="5.48"
+      data-track-index="3"
+      data-width="1920"
+      data-height="1080"
+    ></div>
+
+    <div
+      id="s4-recap"
+      data-composition-id="s4-recap"
+      data-composition-src="compositions/s4-recap.html"
+      data-start="19.8"
+      data-duration="4.2"
+      data-track-index="4"
+      data-width="1920"
+      data-height="1080"
+    ></div>
+
+    <!-- Single persistent top-right He19 brand chip -->
+    <div class="persistent-brand" data-layout-ignore>
+      <div class="brand-chip">
+        <img src="assets/comic/avatar-comic.png" alt="何19" />
+        <span>何19</span>
+      </div>
+    </div>
+
+    <!-- Synced SFX Audio Track -->
+    <audio id="sfx-pop1" src="assets/sfx/pop.mp3" data-start="0.4" data-duration="0.7" data-track-index="10" data-volume="0.45"></audio>
+    <audio id="sfx-spark1" src="assets/sfx/sparkle.mp3" data-start="2.4" data-duration="1.6" data-track-index="10" data-volume="0.42"></audio>
+    <audio id="sfx-whoosh1" src="assets/sfx/whoosh-short.mp3" data-start="5.15" data-duration="0.55" data-track-index="10" data-volume="0.5"></audio>
+    <audio id="sfx-miss" src="assets/sfx/click-soft.mp3" data-start="7.35" data-duration="0.35" data-track-index="10" data-volume="0.55"></audio>
+    <audio id="sfx-cache-write" src="assets/sfx/chime.mp3" data-start="9.15" data-duration="1.8" data-track-index="10" data-volume="0.45"></audio>
+    <audio id="sfx-hit" src="assets/sfx/sparkle.mp3" data-start="11.4" data-duration="1.6" data-track-index="10" data-volume="0.5"></audio>
+    <audio id="sfx-whoosh2" src="assets/sfx/whoosh.mp3" data-start="14.75" data-duration="0.55" data-track-index="10" data-volume="0.5"></audio>
+    <audio id="sfx-warn" src="assets/sfx/error.mp3" data-start="15.95" data-duration="1.3" data-track-index="10" data-volume="0.35"></audio>
+    <audio id="sfx-pop2" src="assets/sfx/pop.mp3" data-start="17.3" data-duration="0.7" data-track-index="10" data-volume="0.48"></audio>
+    <audio id="sfx-whoosh3" src="assets/sfx/whoosh-short.mp3" data-start="19.75" data-duration="0.55" data-track-index="10" data-volume="0.5"></audio>
+    <audio id="sfx-outro" src="assets/sfx/chime.mp3" data-start="20.9" data-duration="2.4" data-track-index="10" data-volume="0.48"></audio>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // Sentinel for host duration; sub-compositions are seeked independently by HyperFrames.
+    tl.set({}, {}, 24);
+    window.__timelines["he19-cache"] = tl;
+  </script>
+</body>
+</html>

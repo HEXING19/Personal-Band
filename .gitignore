@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.hyperframes/
+renders/
+source/video/snapgo-walkthrough/

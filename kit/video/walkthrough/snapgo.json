@@ -1,0 +1,35 @@
+{
+  "kicker": "WALKTHROUGH // 01 · 工具实操",
+  "title": "按钮文字被截断？3 步贴进反馈框",
+  "subtitle": "不用写长段文字描述，直接圈出问题并粘贴截图",
+  "hook_bubble": "这里少了个字，直接圈出来给开发看！",
+  "hook_caption": "发现按钮文字被截断，怎么最快把问题交代清楚？",
+  "bug_badge": "UI CHECK · 发现截断",
+  "bug_button_text": "查看全部活",
+  "bug_note": "右边框把「动详情」三个字直接裁掉了",
+  "window_title": "SnapGo · 设计校对台",
+  "intro_duration": 4.2,
+  "steps": [
+    {
+      "label": "01 框选异常区",
+      "at": 0.0,
+      "sprite": "he19-point-right.png",
+      "bubble": "先用 SnapGo 框住被截断的一整行",
+      "caption": "第 1 步：拉出选区，锁定按钮文字被截断的位置"
+    },
+    {
+      "label": "02 标出红箭头",
+      "at": 3.0,
+      "sprite": "buddy-detective.png",
+      "bubble": "画个红箭头直指错处，自动复制",
+      "caption": "第 2 步：加一根醒目红箭头，点确认自动复制到剪贴板"
+    },
+    {
+      "label": "03 贴进反馈框",
+      "at": 6.4,
+      "sprite": "he19-thumbs-up.png",
+      "bubble": "回到反馈草稿区直接粘贴，搞定！",
+      "caption": "第 3 步：直接把带标注的截图粘贴进反馈框，一图胜千言"
+    }
+  ]
+}

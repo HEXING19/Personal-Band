@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /></head>
+<body>
+  <template>
+    <link rel="stylesheet" href="styles/he19-theme.css" />
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .s2-head { position: absolute; left: 64px; top: 108px; width: 1180px; z-index: 10; }
+      .s2-head .hero-title { font-size: 62px; }
+      .s2-mode-pill { position: absolute; right: 64px; top: 128px; padding: 14px 28px; border-radius: 999px; border: 3px solid var(--ink); font-family: var(--font-display); font-size: 28px; font-weight: 700; box-shadow: 0 6px 0 var(--paper-border); z-index: 15; }
+      .s2-mode-miss { background: var(--coral-soft); color: #9F2A1A; }
+      .s2-mode-hit { background: var(--emerald-soft); color: #135D39; opacity: 0; }
+      .s2-he19-behind { position: absolute; left: 734px; top: 204px; width: 452px; height: auto; z-index: 2; pointer-events: none; }
+      .s2-arrows-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; }
+      .s2-nodes { position: absolute; left: 84px; right: 84px; top: 468px; display: grid; grid-template-columns: repeat(3, 472px); justify-content: space-between; z-index: 4; }
+      .node-card { height: 416px; }
+      .node-body { padding: 24px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+      .node-icon-box { width: 108px; height: 108px; border-radius: 22px; border: 2.5px solid var(--ink); display: grid; place-items: center; }
+      .node-title { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--ink); }
+      .node-sub { font-size: 22px; line-height: 1.4; color: var(--muted); }
+      .cache-state-wrap { position: relative; width: 100%; height: 50px; margin-top: 6px; }
+      .cache-badge { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 2.5px solid var(--ink); font-family: var(--font-display); font-size: 23px; font-weight: 700; }
+      .cache-badge--empty { background: var(--coral-soft); color: #9F2A1A; }
+      .cache-badge--warm { background: var(--emerald-soft); color: #135D39; opacity: 0; }
+      .db-skip-pill { margin-top: 4px; padding: 8px 18px; border-radius: 12px; border: 2.5px solid var(--ink); background: #E2E8F0; font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--ink); opacity: 0; }
+      .s2-buddy-runner { position: absolute; left: 0; top: 0; width: 158px; height: auto; z-index: 8; opacity: 0; pointer-events: none; }
+      .s2-hit-ring { position: absolute; left: 882px; top: 580px; width: 156px; height: 156px; border-radius: 50%; border: 6px solid var(--orange); z-index: 7; opacity: 0; pointer-events: none; }
+    </style>
+
+    <div id="root" data-composition-id="s2-architecture" data-width="1920" data-height="1080">
+      <div id="s2-stage" class="stage">
+        <div class="bg-paper"></div>
+        <div class="kicker-wrap"><div class="kicker-pill" data-layout-allow-overlap><span class="kicker-dot"></span>ARCHITECTURE // 02 · 请求流程</div></div>
+
+        <div class="s2-head">
+          <h2 class="hero-title" id="s2-title">先查缓存，命中就省掉整段回源</h2>
+          <p class="hero-sub" id="s2-sub">看篮球玩偶怎么带着商品图跑完「未命中」与「命中」两趟路线</p>
+        </div>
+
+        <div id="s2-mode-miss" class="s2-mode-pill s2-mode-miss">第 1 次请求 · 缓存未命中 (MISS)</div>
+        <div id="s2-mode-hit" class="s2-mode-pill s2-mode-hit" data-layout-allow-overlap>第 2 次请求 · 缓存命中 (HIT ⚡)</div>
+
+        <img id="s2-he19-behind" class="s2-he19-behind" src="assets/comic/he19-behind-cards.png" alt="何19站在图解中间讲解" data-layout-ignore />
+
+        <svg class="s2-arrows-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+          <path d="M 556 572 Q 640 470 724 572" fill="none" stroke="#14213A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 556 572 Q 640 470 724 572" fill="none" stroke="#FFAE36" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 14"/>
+          <polygon points="724,572 702,556 708,582" fill="#FFAE36" stroke="#14213A" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <path d="M 1196 572 Q 1280 470 1364 572" fill="none" stroke="#14213A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 1196 572 Q 1280 470 1364 572" fill="none" stroke="#D64531" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 14"/>
+          <polygon points="1364,572 1342,556 1348,582" fill="#D64531" stroke="#14213A" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <path d="M 1364 810 Q 1280 912 1196 810" fill="none" stroke="#14213A" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 1364 810 Q 1280 912 1196 810" fill="none" stroke="#1E7E4E" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="14 14"/>
+          <polygon points="1196,810 1218,826 1212,800" fill="#1E7E4E" stroke="#14213A" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <path d="M 724 810 Q 640 912 556 810" fill="none" stroke="#14213A" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 724 810 Q 640 912 556 810" fill="none" stroke="#1E7E4E" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="14 14"/>
+          <polygon points="556,810 578,826 572,800" fill="#1E7E4E" stroke="#14213A" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="s2-nodes">
+          <div id="node-browser" class="comic-card node-card">
+            <div class="comic-card-head head-cobalt"><span>1 · 浏览器</span><span>CLIENT</span></div>
+            <div class="node-body">
+              <div class="node-icon-box" style="background:#EAF1FE;" data-layout-ignore>
+                <svg width="62" height="62" viewBox="0 0 64 64">
+                  <rect x="6" y="10" width="52" height="44" rx="8" fill="#FFFDF7" stroke="#14213A" stroke-width="3.5"/>
+                  <line x1="6" y1="22" x2="58" y2="22" stroke="#14213A" stroke-width="3"/>
+                  <circle cx="15" cy="16" r="2.5" fill="#D64531"/><circle cx="23" cy="16" r="2.5" fill="#FFAE36"/><circle cx="31" cy="16" r="2.5" fill="#1E7E4E"/>
+                  <rect x="16" y="30" width="32" height="16" rx="4" fill="#2563EB"/>
+                </svg>
+              </div>
+              <div class="node-title">发起读图请求</div>
+              <div class="node-sub">每次打开详情页，先向离自己最近的缓存询问</div>
+            </div>
+          </div>
+
+          <div id="node-cache" class="comic-card node-card">
+            <div class="comic-card-head head-orange"><span>2 · 缓存 (Cache)</span><span>FAST LAYER</span></div>
+            <div class="node-body">
+              <div class="node-icon-box" style="background:#FFF4DC;" data-layout-ignore>
+                <svg width="62" height="62" viewBox="0 0 64 64">
+                  <rect x="10" y="12" width="44" height="14" rx="5" fill="#FFAE36" stroke="#14213A" stroke-width="3"/>
+                  <rect x="10" y="30" width="44" height="14" rx="5" fill="#FFFDF7" stroke="#14213A" stroke-width="3"/>
+                  <path d="M36 16 L25 34 H33 L29 48 L41 30 H33 Z" fill="#14213A"/>
+                </svg>
+              </div>
+              <div class="node-title">高速临时存放区</div>
+              <div class="cache-state-wrap">
+                <div id="cache-empty" class="cache-badge cache-badge--empty">当前是空的 · 未命中</div>
+                <div id="cache-warm" class="cache-badge cache-badge--warm" data-layout-allow-overlap>已存入商品图副本 ✓</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="node-db" class="comic-card node-card">
+            <div class="comic-card-head head-navy"><span>3 · 源站数据库</span><span>ORIGIN</span></div>
+            <div class="node-body">
+              <div class="node-icon-box" style="background:#E7ECF4;" data-layout-ignore>
+                <svg width="62" height="62" viewBox="0 0 64 64">
+                  <ellipse cx="32" cy="16" rx="20" ry="7" fill="#FFAE36" stroke="#14213A" stroke-width="3"/>
+                  <path d="M12 16 V48 C12 52 21 55 32 55 C43 55 52 52 52 48 V16" fill="#FFFDF7" stroke="#14213A" stroke-width="3"/>
+                  <path d="M12 32 C12 36 21 39 32 39 C43 39 52 36 52 32" fill="none" stroke="#14213A" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="node-title">完整原始数据</div>
+              <div id="db-sub" class="node-sub">路程最远、耗时最久，但保证是全量正本</div>
+              <div id="db-skip-pill" class="db-skip-pill">本次完全不用跑这趟 ✓</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s2-hit-ring" class="s2-hit-ring" data-layout-ignore></div>
+        <img id="s2-buddy-runner" class="s2-buddy-runner" src="assets/comic/buddy-run-packet.png" alt="篮球玩偶运送请求" data-layout-ignore />
+
+        <div class="subtitle-wrap" data-layout-allow-caption-zone>
+          <div id="s2-cap-1" class="subtitle-text">第一次缓存是空的，只能去源站取图，顺手在缓存留一份</div>
+        </div>
+        <div class="subtitle-wrap" data-layout-allow-caption-zone>
+          <div id="s2-cap-2" class="subtitle-text" style="opacity:0;" data-layout-allow-overlap>第二次再请求，缓存直接命中返图，省去整段回源路程</div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        // Slide-in synchronized with Scene 1's outgoing slide (0.0 -> 0.48s)
+        tl.fromTo("#s2-stage", { x: 1920 }, { x: 0, duration: 0.48, ease: "power3.inOut" }, 0.0)
+          .fromTo("#s2-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.32)
+          .fromTo("#s2-sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.44)
+          .fromTo("#s2-he19-behind", { y: 75, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "back.out(1.2)" }, 0.38)
+          .fromTo("#node-browser", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.5)
+          .fromTo("#node-cache", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.62)
+          .fromTo("#node-db", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.74)
+          .fromTo("#s2-mode-miss", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 0.78);
+
+        // Phase A: MISS Journey (route cleanly along upper arc above card header!)
+        tl.fromTo("#s2-buddy-runner",
+            { x: 260, y: 368, scale: 0.82, opacity: 0 },
+            { x: 280, y: 348, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.5)" }, 1.0)
+          .to("#s2-buddy-runner", { x: 640, y: 356, duration: 0.45, ease: "power1.inOut" }, 1.32)
+          .to("#s2-buddy-runner", { x: 900, y: 342, duration: 0.4, ease: "power2.out" }, 1.77)
+          .to("#node-cache", { rotation: -1.6, duration: 0.1, repeat: 3, yoyo: true, ease: "sine.inOut" }, 2.15)
+          .to("#s2-buddy-runner", { x: 1500, y: 356, duration: 0.68, ease: "power2.inOut" }, 2.45)
+          .to("#node-db", { scale: 1.03, duration: 0.22, repeat: 1, yoyo: true, ease: "sine.inOut" }, 3.15)
+          .to("#s2-buddy-runner", { x: 885, y: 785, duration: 0.68, ease: "power2.inOut" }, 3.45)
+          .to("#cache-empty", { opacity: 0, duration: 0.2 }, 3.92)
+          .fromTo("#cache-warm", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 3.98)
+          .to("#s2-buddy-runner", { x: 280, y: 785, duration: 0.58, ease: "power2.inOut" }, 4.28);
+
+        // Phase B: HIT Journey (short-circuit off Cache!)
+        tl.to("#s2-mode-miss", { opacity: 0, duration: 0.25 }, 4.95)
+          .fromTo("#s2-mode-hit", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 5.05)
+          .to("#s2-cap-1", { opacity: 0, duration: 0.2 }, 5.0)
+          .fromTo("#s2-cap-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 5.1)
+          .to("#s2-buddy-runner", { x: 280, y: 348, duration: 0.35, ease: "power2.out" }, 5.15)
+          .to("#s2-buddy-runner", { x: 885, y: 342, duration: 0.62, ease: "power2.inOut" }, 5.6)
+          .fromTo("#s2-hit-ring", { scale: 0.6, opacity: 0.9 }, { scale: 1.65, opacity: 0, duration: 0.65, ease: "power2.out", immediateRender: false }, 6.22)
+          .to("#node-cache", { scale: 1.04, duration: 0.22, repeat: 1, yoyo: true, ease: "sine.inOut" }, 6.22)
+          .to("#db-sub", { opacity: 0.45, duration: 0.3 }, 6.25)
+          .fromTo("#db-skip-pill", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 6.32)
+          .to("#s2-buddy-runner", { x: 280, y: 785, duration: 0.55, ease: "power3.out" }, 6.65)
+          .to("#s2-buddy-runner", { y: 762, duration: 0.35, repeat: 3, yoyo: true, ease: "sine.inOut" }, 7.3)
+          .to("#s2-he19-behind", { y: -8, duration: 1.4, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1.1)
+          // Outgoing fade/zoom handoff at local t=9.6 -> 10.02
+          .to("#s2-stage", { scale: 0.94, opacity: 0, duration: 0.42, ease: "power3.in" }, 9.6);
+        window.__timelines["s2-architecture"] = tl;
+      </script>
+    </div>
+  </template>
+</body>
+</html>

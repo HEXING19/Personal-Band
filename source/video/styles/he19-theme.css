@@ -1,0 +1,290 @@
+/* He19 Narrative-Comic Video Visual System */
+@font-face {
+  font-family: "He19Comic";
+  src: url("../fonts/he19-body.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "He19Comic";
+  src: url("../fonts/he19-display.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #FAF5E8;
+  --paper-hi: #FFFDF7;
+  --paper-edge: #EFE3CA;
+  --paper-border: #DFD1B5;
+  --dark-bg: #121824;
+  --dark-surface: #1B2436;
+  --dark-border: #2D3B55;
+  --ink: #14213A;
+  --ink-line: #231B17;
+  --muted: #5D534A;
+  --muted-dark: #C2CBD8;
+  --orange: #FFAE36;
+  --orange-deep: #E87D20;
+  --coral: #D64531;
+  --coral-soft: #FCEAE6;
+  --cobalt: #2563EB;
+  --cobalt-soft: #EAF1FE;
+  --emerald: #1E7E4E;
+  --emerald-soft: #E7F6EE;
+  --amber-soft: #FFF4DC;
+  --font-display: "He19Comic", sans-serif;
+  --font-body: "He19Comic", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #FAF5E8;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#main-root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+/* Warm parchment backdrop + subtle dot/paper texture */
+.bg-paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 72% 65% at 50% 42%, #FFFDF7 0%, #FAF5E8 58%, #EFE3CA 100%);
+  z-index: 0;
+}
+
+.bg-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(20, 33, 58, 0.045) 1.4px, transparent 1.4px);
+  background-size: 28px 28px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Dark charcoal-navy contrast canvas with localized warm orange glow */
+.bg-dark {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 680px at 66% 50%, rgba(255, 174, 54, 0.16) 0%, rgba(18, 24, 36, 0) 70%),
+    radial-gradient(circle 420px at 22% 72%, rgba(37, 99, 235, 0.14) 0%, rgba(18, 24, 36, 0) 70%),
+    #121824;
+  z-index: 0;
+}
+
+.bg-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 253, 247, 0.05) 1.2px, transparent 1.2px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* Corner kicker pill & persistent brand chip */
+.kicker-wrap {
+  position: absolute;
+  top: 40px;
+  left: 64px;
+  z-index: 20;
+}
+
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper-hi);
+  box-shadow: 0 4px 0 var(--paper-border);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.kicker-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 2px solid var(--ink);
+}
+
+.kicker-pill--dark {
+  background: var(--dark-surface);
+  border-color: rgba(255, 174, 54, 0.72);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+  color: #FFFDF7;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px 6px 8px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper-hi);
+  box-shadow: 0 4px 0 rgba(20, 33, 58, 0.16);
+}
+
+.brand-chip img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: block;
+}
+
+.brand-chip span {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Display typography */
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 74px;
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-sub {
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-size: 29px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.hero-title--dark {
+  color: #FFFDF7;
+}
+
+.hero-sub--dark {
+  color: var(--muted-dark);
+}
+
+.highlight-orange {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 12px;
+  background: var(--orange);
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* Comic Diagram Card */
+.comic-card {
+  position: relative;
+  background: var(--paper-hi);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 9px 0 var(--paper-border);
+  overflow: hidden;
+}
+
+.comic-card-head {
+  padding: 16px 24px;
+  border-bottom: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.head-cobalt { background: var(--cobalt); color: #FFFDF7; }
+.head-orange { background: var(--orange); color: var(--ink); }
+.head-navy   { background: var(--ink); color: #FFFDF7; }
+.head-coral  { background: var(--coral); color: #FFFDF7; }
+.head-emerald{ background: var(--emerald); color: #FFFDF7; }
+
+.comic-card-body {
+  padding: 24px;
+}
+
+/* Comic Speech Bubble */
+.comic-bubble {
+  position: relative;
+  padding: 20px 26px;
+  background: var(--paper-hi);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 var(--paper-border);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.comic-bubble--dark {
+  background: #FFFDF7;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Outlined signature subtitle bar */
+.subtitle-wrap {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  bottom: 30px;
+  display: flex;
+  justify-content: center;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.subtitle-text {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 8px 24px;
+  border-radius: 14px;
+  background: rgba(20, 33, 58, 0.90);
+  border: 2.5px solid #FFAE36;
+  box-shadow: 0 8px 24px rgba(20, 33, 58, 0.22);
+}

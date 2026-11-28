@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /></head>
+<body>
+  <template>
+    <link rel="stylesheet" href="styles/he19-theme.css" />
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .s3-left { position: absolute; left: 68px; top: 162px; width: 690px; height: 800px; z-index: 6; }
+      .s3-he19 { position: absolute; left: 20px; bottom: 8px; width: 470px; height: auto; z-index: 5; }
+      .s3-bubble { position: absolute; left: 265px; top: 34px; width: 400px; z-index: 7; }
+      .s3-tail { position: absolute; left: 46px; bottom: -25px; width: 28px; height: 28px; }
+      .s3-right { position: absolute; right: 72px; top: 136px; width: 1050px; z-index: 6; }
+      .s3-panel { margin-top: 28px; padding: 34px; border-radius: 26px; border: 3px solid rgba(255, 174, 54, 0.72); background: var(--dark-surface); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 22px; }
+      .myth-step { display: grid; grid-template-columns: 140px 1fr auto; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 18px; border: 2px solid var(--dark-border); background: #141C2B; }
+      .myth-time { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--orange); }
+      .myth-copy { font-size: 28px; font-weight: 400; color: #FFFDF7; line-height: 1.38; }
+      .myth-tag { padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: 20px; font-weight: 700; }
+      .myth-tag--ok { background: #1B4332; color: #A7F3D0; border: 1.5px solid #34D399; }
+      .myth-tag--warn { background: #5C1D18; color: #FECACA; border: 1.5px solid #F87171; }
+      .myth-fix { padding: 26px 28px; border-radius: 18px; border: 2.5px solid var(--orange); background: linear-gradient(135deg, rgba(255, 174, 54, 0.16), rgba(30, 126, 78, 0.18)); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .myth-fix-title { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #FFFDF7; }
+      .myth-fix-sub { margin-top: 6px; font-size: 24px; color: #E2E8F0; }
+      .myth-code-chip { padding: 12px 20px; border-radius: 14px; background: #0D121B; border: 2px solid var(--orange); font-family: var(--font-mono); font-size: 23px; font-weight: 700; color: #FFAE36; white-space: nowrap; }
+    </style>
+
+    <div id="root" data-composition-id="s3-myth" data-width="1920" data-height="1080">
+      <div id="s3-stage" class="stage">
+        <div class="bg-dark"></div>
+        <div class="kicker-wrap"><div class="kicker-pill kicker-pill--dark" data-layout-allow-overlap><span class="kicker-dot"></span>MYTH BUSTING // 03 · 常见误区</div></div>
+
+        <div class="s3-left">
+          <img id="s3-he19" class="s3-he19" src="assets/comic/he19-point-right.png" alt="何19指点误区" data-layout-ignore />
+          <div id="s3-bubble" class="comic-bubble comic-bubble--dark s3-bubble">
+            别踩坑！缓存命中，不代表数据一定最新！
+            <svg class="s3-tail" viewBox="0 0 28 28" data-layout-ignore>
+              <polygon points="3,0 12,26 25,0" fill="#FFFDF7" stroke="#14213A" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="5" y1="1" x2="23" y2="1" stroke="#FFFDF7" stroke-width="4"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="s3-right">
+          <h2 class="hero-title hero-title--dark" id="s3-title">命中缓存 ≠ 数据最新</h2>
+          <p class="hero-sub hero-sub--dark" id="s3-sub">商品价格刚降价了，为什么用户看到的还是旧价格？</p>
+
+          <div class="s3-panel">
+            <div id="myth-row-1" class="myth-step">
+              <span class="myth-time">10:00</span>
+              <span class="myth-copy">源站数据库把商品价格从 ¥199 更新为 ¥149</span>
+              <span class="myth-tag myth-tag--ok">ORIGIN UPDATED</span>
+            </div>
+            <div id="myth-row-2" class="myth-step">
+              <span class="myth-time">10:01</span>
+              <span class="myth-copy">缓存里还躺着旧副本，直接返回 ¥199 给用户</span>
+              <span class="myth-tag myth-tag--warn">STALE DATA!</span>
+            </div>
+            <div id="myth-fix" class="myth-fix">
+              <div>
+                <div class="myth-fix-title">✅ 正确做法：主动失效 + 过期时间</div>
+                <div class="myth-fix-sub">改数时删除旧缓存，并设 TTL</div>
+              </div>
+              <div class="myth-code-chip">DEL key + TTL 300s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtitle-wrap" data-layout-allow-caption-zone>
+          <div class="subtitle-text">命中只说明缓存里有副本；源数据变了，记得清缓存或设过期时间</div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s3-stage", { scale: 1.05, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.44, ease: "power3.out" }, 0.0)
+          .fromTo("#s3-he19", { x: -55, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.22)
+          .fromTo("#s3-bubble", { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 0.4)
+          .fromTo("#s3-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.25)
+          .fromTo("#s3-sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.38)
+          .fromTo("#myth-row-1", { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.55)
+          .fromTo("#myth-row-2", { x: 48, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 1.15)
+          .fromTo("#myth-fix", { y: 26, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.3)" }, 1.75)
+          .to("#s3-bubble", { y: -6, duration: 1.05, repeat: 2, yoyo: true, ease: "sine.inOut" }, 1.2)
+          // Outgoing vertical slide handoff at local t=5.0 -> 5.48
+          .to("#s3-stage", { y: -1080, duration: 0.48, ease: "power3.inOut" }, 5.0);
+        window.__timelines["s3-myth"] = tl;
+      </script>
+    </div>
+  </template>
+</body>
+</html>
