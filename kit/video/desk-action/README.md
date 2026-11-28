@@ -14,6 +14,4 @@
 python3 kit/video/desk-action/render.py kit/video/desk-action/snapgo.json 输入录屏.mp4 输出样片.mp4
 ```
 
-渲染器调用 npx 安装或复用锁定版本的 HyperFrames，设置环境变量 HYPERFRAMES 可使用本机 CLI 可执行文件。每次运行均在临时目录内组装画面。复用时修改本期配置，原画层保存在 layers 目录。不需要某个动作时，省略配置中对应的 look、reach 或 press 字段即可。zoom 为必填。头和前臂的 transform-origin 分别在颈部和肘部，图层顺序、桌面遮挡和坐标均可在同一文件中调整。
-
-当前素材为一套朝右的桌前造型。头部倾转表示看向屏幕，手与鼠标同属一个图层。请按录屏里真实发生的点击或拖动安排接镜。
+渲染器调用 npx 安装或复用锁定版本的 HyperFrames，设置环境变量 HYPERFRAMES 可使用本机 CLI 可执行文件。每次运行均在临时目录内组装画面。复用时修改本期配置，原画层保存在 layers 目录。不需要某个动作时，省略配置中对应的 look、reach 或 press 字段即可。zoom 为必填。人物使用完整的右后方坐姿原画，头部与手腕的局部位移向领口和肘部逐渐减弱。桌面、显示器与录屏独立分层。调整动作幅度后检查领口、肘部和鼠标落点。

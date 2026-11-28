@@ -1,11 +1,49 @@
 {
   "subject": "何19",
   "scene": "坐在桌前操作电脑，面朝画面右侧的屏幕",
-  "layers": {"head":"layers/head.png","body":"layers/body.png","hand_on_mouse":"layers/arm.png"},
+  "layers": {
+    "operator": "layers/seated.png"
+  },
   "actions": [
-    {"id":"look","intent":["发现问题","查看界面","核对结果"],"layer":"head","cue":"视线转向右侧屏幕"},
-    {"id":"reach","intent":["准备操作","开始框选","移动鼠标"],"layer":"hand_on_mouse","cue":"前臂以肘部为轴落向桌面"},
-    {"id":"press","intent":["点击","开始拖动","框选起点"],"layer":"hand_on_mouse","cue":"手腕轻压，随后进到屏幕"},
-    {"id":"screen","intent":["展示操作","标注","粘贴","验证结果"],"cue":"录屏占满画幅，保留真实光标"}
+    {
+      "id": "look",
+      "intent": [
+        "发现问题",
+        "查看界面",
+        "核对结果"
+      ],
+      "layer": "operator",
+      "cue": "视线转向右侧屏幕"
+    },
+    {
+      "id": "reach",
+      "intent": [
+        "准备操作",
+        "开始框选",
+        "移动鼠标"
+      ],
+      "layer": "operator",
+      "cue": "手腕随前臂轻落，肘部保持连接"
+    },
+    {
+      "id": "press",
+      "intent": [
+        "点击",
+        "开始拖动",
+        "框选起点"
+      ],
+      "layer": "operator",
+      "cue": "手腕轻压，随后进到屏幕"
+    },
+    {
+      "id": "screen",
+      "intent": [
+        "展示操作",
+        "标注",
+        "粘贴",
+        "验证结果"
+      ],
+      "cue": "录屏占满画幅，保留真实光标"
+    }
   ]
 }
