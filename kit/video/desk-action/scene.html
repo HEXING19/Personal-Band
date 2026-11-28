@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:"PingFang SC";src:local("PingFang SC")}
+*{box-sizing:border-box}body{margin:0;color:#202f3c;font-family:"PingFang SC",sans-serif}
+#desk{width:1280px;height:720px;overflow:hidden;position:relative}
+.room{position:absolute;inset:0;transform-origin:0 0;background:radial-gradient(ellipse at 75% 5%,#fbf7ed,#ede4d7 68%,#dbccb6)}
+.light{position:absolute;inset:0;background:repeating-linear-gradient(112deg,transparent 0 91px,#fff5 92px 103px,transparent 104px 158px);mask-image:linear-gradient(140deg,#0006,transparent 53%)}
+h1{position:absolute;top:68px;left:83px;font-size:46px;font-weight:650;letter-spacing:-2px;margin:0;max-width:1120px}
+.top{position:absolute;top:46px;left:86px;width:58px;height:4px;background:#dc9142}
+.table{position:absolute;left:0;right:0;top:553px;height:167px;background:linear-gradient(174deg,#d7b595,#bd9977);border-top:3px solid #ecd4bc}
+.base{position:absolute;left:837px;top:496px;width:86px;height:61px;background:linear-gradient(90deg,#758286,#a5aca7);clip-path:polygon(25% 0,75% 0,87% 83%,100% 90%,100% 100%,0 100%,0 90%,15% 83%)}
+.monitor{position:absolute;left:588px;top:166px;width:588px;height:338px;border-radius:15px;background:#25333a;box-shadow:0 4px 1px #9a9d96}
+.screen{position:absolute;left:598px;top:174px;width:568px;height:319.5px;background:#101820;object-fit:contain}
+.body,.head,.arm{position:absolute}.body{left:160px;top:363px;width:320px}.head{left:258px;top:197px;width:132px;transform-origin:48% 96%}.arm{left:401px;top:524px;width:199px;transform-origin:4% 47%}
+.apron{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#b48c67,#ad845f);border-top:3px solid #e4c4a5}
+</style></head><body><main id="desk" data-composition-id="desk" data-start="0" data-duration="__END__" data-width="1280" data-height="720">
+<section class="room"><div class="light"></div><div class="top"></div><h1>__TITLE__</h1>
+<img class="head" src="layers/head.png"><img class="body" src="layers/body.png">
+<div class="table"></div><div class="base"></div><div class="monitor"></div><img class="screen" src="screen.png"><img class="arm" src="layers/arm.png"><div class="apron"></div></section>
+</main><script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo('.head',{rotation:-4},{rotation:3,duration:.62,ease:'sine.inOut'},__LOOK__);
+tl.fromTo('.arm',{rotation:-7},{rotation:-1,duration:.52,ease:'sine.inOut'},__REACH__);
+tl.to('.arm',{rotation:0,duration:.15,repeat:1,yoyo:true},__PRESS__);
+const zoom=1280/568;
+tl.to('.room',{scale:zoom,x:-598*zoom,y:-174*zoom,duration:.67,ease:'power2.inOut'},__ZOOM__);
+window.__timelines={desk:tl};
+</script></body></html>
