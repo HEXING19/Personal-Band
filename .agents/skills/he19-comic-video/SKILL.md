@@ -19,10 +19,20 @@ description: >-
 
 ## 核心设计原则（不可偏离）
 
-- **默认资产与字体根目录**：`/Users/hexing/Personal-Band`（含 `kit/identity/comic/` 11 张角色/玩偶 PNG、`kit/video/walkthrough/` 录屏合成器、`source/video/styles/he19-theme.css` 与 `source/video/fonts/he19-*.ttf`）。在其他仓库调用本 Skill 时，可直接从该目录拷贝 `assets/`、`fonts/`、`styles/` 或调用 `render.py`。
+- **默认资产与字体根目录**：`/Users/hexing/Personal-Band`（含 `kit/identity/comic/` 默认暖灰卫衣 8/8、夏日条纹短袖 `summer-striped-tee/` 8/8、深蓝夹克 `navy-zip-jacket/` 8/8 差异化动作版、3 态篮球玩偶、4 套「何19」设计胸标 `logos/`、`kit/video/walkthrough/` 录屏合成器、`source/video/styles/he19-theme.css` 与 `source/video/fonts/he19-*.ttf`）。在其他仓库调用本 Skill 时，可直接从该目录拷贝 `assets/`、`fonts/`、`styles/` 或调用 `render.py`。
 
-1. **统一画风与角色形象**：
-   - 使用 [kit/identity/comic/](../../../kit/identity/comic/) 里的 11 张透明 PNG（4.5–5 头身暖色调赛璐璐漫画：碎刘海、银框眼镜、左眼下小痣、白色 AirPods、**`#B4B9C2` 暖灰带帽卫衣 + 深蓝「何19」胸标**、**银色苹果 MacBook** 与 `#FFAE36` 篮球玩偶）。
+1. **统一画风、真人神态还原与服装/胸标选型**：
+   - **面部与神态约束**：基于 [kit/identity/comic/](../../../kit/identity/comic/) 的统一 4.5–5 头身暖色调赛璐璐漫画立绘（柔和鹅蛋微圆脸廓、平顺碎刘海、大号细银丝方圆眼镜、略饱满鼻头、自然微笑抿唇而非露齿大笑、外侧稀疏上唇微须与浅下巴胡茬、白色 AirPods）。
+   - **单侧小痣规范（必须弱化）**：全脸仅保留**唯一一颗**左脸颊浅暖棕色小痣，严格位于**角色左脸颊 / 左侧镜片下缘内侧偏外**（画面右侧），尺度轻薄克制（浅棕色、直径约 2.3–3.0px、不透明度约 0.68），严禁在右脸颊再画对称痣或点成粗黑圆点。
+   - **多服装切换（按视频主题与季节气氛选择，严禁同一镜头混穿不同套服装）**：
+     - `kit/identity/comic/`：默认暖灰 `#B4B9C2` 连帽卫衣（8/8 完整），适合通用技术讲解与品牌常驻。
+     - `kit/identity/comic/summer-striped-tee/`：夏日黑白细条纹短袖 T 恤（8/8 完整齐备），可直接完整替换暖灰卫衣全部分镜，适合夏日、轻松开发日常、桌面轻工具视频。
+     - `kit/identity/comic/navy-zip-jacket/`：深蓝红白条纹领拉链夹克（**8/8 完整 · 差异化动作包**），除 `avatar-comic.png` 与 `he19-bust.png` 外，专门配置了 6 个与前两套完全不同的动态姿势：`he19-wave-walk.png`（迈步挥手开场）、`he19-compare-hands.png`（双手对比架构）、`he19-eureka-finger.png`（灵光一闪举指点题）、`he19-tablet-notes.png`（站立手持平板画图）、`he19-arm-crossed-chill.png`（抱臂旁观思考）、`he19-peace-outro.png`（单手插兜比耶收尾 + 玩偶欢呼），适合架构对比、灵感速记、避坑吐槽与轻快节奏视频。
+   - **4 套「何19」设计字体胸标（`kit/identity/comic/logos/`）**：制作片头角标、转场徽章、片尾署名或新服装渲染时，由 AI 按题材自由调用：
+     - **方案 A（Kinetic Tech）** `logo-a-kinetic-{light,dark}`：斜切结构极客风，适合硬核架构、CLI/性能优化主题。
+     - **方案 B（Comic Pop）** `logo-b-comic-{light,patch}`：粗墨线漫感贴纸风，适合故事感强、轻科普话题。
+     - **方案 C（Tech Crest）** `logo-c-tech-{light,patch}`：终端符号与工牌徽章风，适合 Agent、工作流、自动化工具。
+     - **方案 D（Street Varsity）** `logo-d-varsity-{light,patch}`：切角几何「何」+ 倾斜 `#FFAE36` 圆角徽章「19」（当前角色默认胸标），平衡潮流卫衣感与高对比可读性。
    - 严禁把人物缩在角落当静态贴纸；要让人物站进卡片背后（`z-index` 景深遮挡）、伸手指点时间轴/代码卡，或在实操录屏中住进左侧实时反应窗。
 2. **双画布明暗节奏**：
    - **主讲解 / 开场 / 总结页**：`.bg-paper` 暖米纸感底（`#FAF5E8` 基底 + `#FFFDF7` 中心高光 + `#EFE3CA` 边角 + 28px 微弱点阵纹理）。

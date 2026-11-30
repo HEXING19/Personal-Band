@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 340 160">
+  <g transform="translate(8, 12)">
+    <path d="M60 22 L42 22 L15 70 L32 70 L40 55 L40 120 L57 120 L57 42 Z" fill="#14213A"/>
+    <path d="M64 26 L146 26 L140 42 L64 42 Z" fill="#14213A"/>
+    <rect x="68" y="54" width="37" height="36" rx="8" fill="none" stroke="#14213A" stroke-width="11"/>
+    <rect x="81" y="66" width="11" height="12" rx="3" fill="#FFAE36"/>
+    <path d="M120 35 L137 35 L137 114 L123 124 L100 113 L106 99 L120 106 Z" fill="#14213A"/>
+  </g>
+  <g transform="translate(160, 20) rotate(-4)">
+    <rect x="5" y="7" width="164" height="112" rx="22" fill="#14213A"/>
+    <rect x="0" y="0" width="164" height="112" rx="22" fill="#FFAE36" stroke="#14213A" stroke-width="5.5"/>
+    <path d="M22 36 L43 18 L63 18 L63 96 L42 96 L42 40 L29 49 Z" fill="#14213A"/>
+    <circle cx="114" cy="47" r="30" fill="#14213A"/>
+    <circle cx="114" cy="47" r="12.5" fill="#FFFDF7"/>
+    <path d="M143 44 C146 79,128 99,82 101 L86 85 C116 84,127 71,127 50 Z" fill="#14213A"/>
+  </g>
+  <path d="M24 140 L144 140 L140 148 L20 148 Z" fill="#14213A"/>
+  <path d="M150 140 L166 140 L162 148 L146 148 Z" fill="#FFAE36" stroke="#14213A" stroke-width="2"/>
+</svg>

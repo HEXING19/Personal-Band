@@ -1,22 +1,42 @@
 # 角色动作索引、场景配方与质量校验流程
 
-## 1. 人物与玩偶素材清单（`kit/identity/comic/`）
+## 1. 人物、多服装包、「何19」胸标与玩偶素材清单（`kit/identity/comic/`）
 
-所有图片均已去除白边与杂边，直接拷贝至具体视频工程的 `assets/comic/` 使用（统一穿着 `#B4B9C2` 暖灰带帽卫衣，桌前场景为拉丝银色苹果 MacBook）：
+所有图片均已去除白边与杂边并按真人神态与弱化单侧左脸颊浅棕小痣规范精修，可直接拷贝至具体视频工程的 `assets/comic/` 使用（默认目录为 `#B4B9C2` 暖灰带帽卫衣，桌前场景为拉丝银色苹果 MacBook）：
 
 | 文件名 | 尺寸 | 姿态说明 | 推荐使用位置 |
 | --- | --- | --- | --- |
 | `avatar-comic.png` | 512 × 512 | 暖橙底深蓝框圆形漫画头像 | 右上角 `.brand-chip` 常驻胶囊、片尾署名 |
-| `he19-full-buddy.png` | 409 × 717 | 全身站立怀抱玩偶、左掌欢迎 | 讲者介绍开场、大视角封面 |
-| `he19-bust.png` | 403 × 655 | 正面半身微笑像 | 圆角介绍窗口、小窗人物头像 |
-| `he19-think.png` | 306 × 459 | 托下巴歪头提问 + 怀抱好奇玩偶 | Hook 场景左半区提出反常识问题（配合气泡与星芒） |
-| `he19-behind-cards.png` | 578 × 654 | 正面半身伸手讲解（专配遮挡景深） | 放在步骤卡之后（`z-index: 2` 低于卡片 `z-index: 4`） |
-| `he19-point-right.png` | 414 × 530 | 3/4 侧身抱玩偶指点右侧 | 站在左侧指向右侧深色时间轴、代码区或录屏反应窗 |
-| `he19-desk-coding.png` | 600 × 657 | 3/4 正侧身坐木桌操作银色 MacBook + 玩偶蹲桌角 | 工具实操开场右侧主画面，交代为什么要打开软件 |
-| `he19-thumbs-up.png` | 350 × 717 | 全身站姿微笑竖起大拇指 | 总结收尾与点赞引导 |
+| `he19-full-buddy.png` | 407 × 717 | 全身站立怀抱玩偶、左掌欢迎 | 讲者介绍开场、大视角封面 |
+| `he19-bust.png` | 403 × 655 | 正面半身微抿浅笑像 | 圆角介绍窗口、小窗人物头像 |
+| `he19-think.png` | 315 × 480 | 托下巴歪头提问 + 怀抱好奇玩偶 | Hook 场景左半区提出反常识问题（配合气泡与星芒） |
+| `he19-behind-cards.png` | 578 × 644 | 正面半身伸手讲解（专配遮挡景深） | 放在步骤卡之后（`z-index: 2` 低于卡片 `z-index: 4`） |
+| `he19-point-right.png` | 419 × 545 | 3/4 侧身抱玩偶指点右侧 | 站在左侧指向右侧深色时间轴、代码区或录屏反应窗 |
+| `he19-desk-coding.png` | 600 × 631 | 3/4 正侧身坐木桌操作银色 MacBook + 玩偶蹲桌角 | 工具实操开场右侧主画面，交代为什么要打开软件 |
+| `he19-thumbs-up.png` | 345 × 717 | 全身站姿微抿浅笑竖起大拇指 | 总结收尾与点赞引导 |
 | `buddy-run-packet.png` | 536 × 341 | 篮球玩偶抱数据包奔跑 | 沿 SVG 贝塞尔轨迹动态跑完架构流程 |
 | `buddy-detective.png` | 398 × 334 | 篮球玩偶举放大镜排查 | 配合问题卡片/故障红框提示细节错误 |
 | `buddy-wave.png` | 399 × 330 | 篮球玩偶招手互动 | 与 `he19-thumbs-up.png` 组合收尾告别 |
+
+### 1.1 多服装包目录与选用策略
+
+除根目录默认的暖灰带帽卫衣（8/8 完整）外，还可整套拷贝子目录替换 `assets/comic/`，但同一支视频或连续分镜内应保持服装一致：
+
+| 服装套组 | 路径 | 当前完成度 | 已包含素材与适用场景 |
+| --- | --- | --- | --- |
+| **夏日黑白条纹短袖 T 恤** | `kit/identity/comic/summer-striped-tee/` | **8/8 完整** | 含 `avatar-comic.png`、`he19-bust.png`、`he19-full-buddy.png`、`he19-think.png`、`he19-behind-cards.png`、`he19-point-right.png`、`he19-desk-coding.png`、`he19-thumbs-up.png`（`335×717`）；可整套替代暖灰卫衣用于夏日轻松技术视频 |
+| **深蓝红白条纹领拉链夹克** | `kit/identity/comic/navy-zip-jacket/` | **8/8 完整**（含 6 个全新动作） | 含 `avatar-comic.png`（`512×512`）、`he19-bust.png`（`403×655`）、**`he19-wave-walk.png`**（`386×717` 迈步挥手抱玩偶）、**`he19-compare-hands.png`**（`489×655` 双手托举对比 A/B）、**`he19-eureka-finger.png`**（`464×655` 举指点题 + 玩偶）、**`he19-tablet-notes.png`**（`419×655` 手持银色平板触控笔讲解）、**`he19-arm-crossed-chill.png`**（`471×655` 抱臂旁观思考 + 玩偶趴肩）、**`he19-peace-outro.png`**（`363×717` 单手插兜比耶收尾 + 玩偶互动） |
+
+### 1.2 4 套「何19」设计胸标（`kit/identity/comic/logos/`，共 16 个文件）
+
+每套均导出 SVG 与高清 PNG，供视频片头、左下角品牌水印、卡片徽章或新服装渲染时由 AI 按视频基调自由挑选：
+
+| 方案 | 文件名 | 风格特点与适用场景 |
+| --- | --- | --- |
+| **方案 A · Kinetic Tech** | `logo-a-kinetic-light.{svg,png}` · `logo-a-kinetic-dark.{svg,png}` | 锐利 14° 斜切「何」+ 等宽几何「19」，偏系统架构、网络协议、CLI 极客片 |
+| **方案 B · Comic Pop** | `logo-b-comic-light.{svg,png}` · `logo-b-comic-patch.{svg,png}` | 粗墨线圆润笔触配暖橙微倾贴纸块，偏轻松故事感科普与口播 |
+| **方案 C · Tech Crest** | `logo-c-tech-light.{svg,png}` · `logo-c-tech-patch.{svg,png}` | 含终端符号 `>=` 的工牌徽章框架，偏 AI Agent、自动化工作流与编码实战 |
+| **方案 D · Street Varsity** | `logo-d-varsity-light.{svg,png}` · `logo-d-varsity-patch.{svg,png}` | **当前人物胸标默认款**：切角几何「何」+ 微倾 `#FFAE36` 圆角徽章「19」，街头卫衣感强且小字号缩略图依旧醒目 |
 
 ---
 
